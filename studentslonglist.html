@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student List Live Filter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .search-container {
+      margin-bottom: 15px;
+    }
+
+    #searchInput {
+      width: 100%;
+      max-width: 400px;
+      padding: 8px 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    .student-list {
+      margin-top: 10px;
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .student-list th,
+    .student-list td {
+      padding: 8px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+
+    .student-list th {
+      background: #f4f4f4;
+    }
+
+    .no-results {
+      margin-top: 10px;
+      color: #999;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <h1>Student Portal</h1>
+
+  <div class="search-container">
+    <label for="searchInput">Search by name or roll number:</label><br />
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Type to filter students..."
+      autocomplete="off"
+    />
+  </div>
+
+  <table class="student-list">
+    <thead>
+      <tr>
+        <th>Roll No.</th>
+        <th>Name</th>
+      </tr>
+    </thead>
+    <tbody id="studentTableBody">
+    </tbody>
+  </table>
+
+  <div id="noResults" class="no-results" style="display: none;">
+    No students found.
+  </div>
+
+  <script>
+    const students = [
+      { roll: "101", name: "Divya" },
+      { roll: "102", name: "Sushu" },
+      { roll: "103", name: "Moni" },
+      { roll: "104", name: "Divya Sri" },
+      { roll: "105", name: "Hansika" },
+      { roll: "201", name: "Nandini" },
+      { roll: "202", name: "Anjali" },
+      { roll: "203", name: "Raja sri" },
+      { roll: "204", name: "Madhu" },
+      { roll: "205", name: "Siri" },
+      
+    ];
+
+    const searchInput = document.getElementById("searchInput");
+    const studentTableBody = document.getElementById("studentTableBody");
+    const noResultsDiv = document.getElementById("noResults");
+    renderStudents(students);
+    searchInput.addEventListener("input", function () {
+      const query = this.value.trim().toLowerCase();
+
+      const filtered = students.filter((student) => {
+        const nameMatch = student.name.toLowerCase().includes(query);
+        const rollMatch = student.roll.toLowerCase().includes(query);
+        return nameMatch || rollMatch;
+      });
+
+      renderStudents(filtered);
+    });
+
+    function renderStudents(list) {
+      studentTableBody.innerHTML = "";
+
+      if (list.length === 0) {
+        noResultsDiv.style.display = "block";
+        return;
+      } else {
+        noResultsDiv.style.display = "none";
+      }
+      list.forEach((student) => {
+        const tr = document.createElement("tr");
+
+        const rollTd = document.createElement("td");
+        rollTd.textContent = student.roll;
+
+        const nameTd = document.createElement("td");
+        nameTd.textContent = student.name;
+
+        tr.appendChild(rollTd);
+        tr.appendChild(nameTd);
+
+        studentTableBody.appendChild(tr);
+      });
+    }
+  </script>
+</body>
+</html>
